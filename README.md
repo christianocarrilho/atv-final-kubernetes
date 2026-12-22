@@ -1,6 +1,6 @@
 # Boas práticas de Kubernetes
 
-Como escolher uma prática no desenho, verificar seu funcionamento na instalação e preservá-la durante a manutenção? Este estudo teórico parte das aulas da Unidade II e reúne 18 recomendações para Kubernetes gerenciado em nuvem pública. A proteção de dados em trânsito e em repouso, inclusive logs e backups, acompanha as três fases. O processamento de petições ilustra as decisões de rede, armazenamento, disponibilidade, permissões, implantação e manutenibilidade.
+Como escolher uma prática no desenho, verificar seu funcionamento na instalação e preservá-la durante a manutenção? Este estudo teórico parte das aulas da Unidade II da disciplina de Conteinerização e Orquestração com Kubernetes, e reúne 18 recomendações de boas práticas para Kubernetes gerenciado em nuvem pública. A proteção de dados em trânsito e em repouso, inclusive logs e backups, acompanha as três fases. Para ajudar na compreensão, exemplifico num sistema de processamento de petições jurídicas as decisões de rede, armazenamento, disponibilidade, permissões, implantação e manutenibilidade.
 
 Trabalho individual de **Christiano Henrique Carrilho Lopes da Silva**, do curso Engenharia de Inteligência Artificial e MLOP da PUC Minas, na disciplina Conteinerização e Orquestração com Kubernetes, ministrada pelo professor Fernando Augusto Medeiros Silva.
 
