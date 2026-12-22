@@ -1,0 +1,38 @@
+# Materiais de referência e preparação
+/docs/
+/guia-revisao.md
+/gerar.py
+
+# macOS
+.DS_Store
+._*
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Arquivos temporários do Microsoft Office e LibreOffice
+~$*
+.~lock.*#
+*.tmp
+*.bak
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Configurações locais de editores
+.vscode/
+.idea/
+
+# Gravações locais da apresentação
+*.mp4
+*.mov
+*.mkv
+*.webm
+
+# Arquivos temporários e rascunhos
+/tmp/
+/rascunhos/
