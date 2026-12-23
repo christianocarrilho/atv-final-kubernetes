@@ -1,18 +1,27 @@
 # Boas práticas de Kubernetes
 
-Como escolher uma prática no desenho, verificar seu funcionamento na instalação e preservá-la durante a manutenção? Este estudo teórico parte das aulas da Unidade II da disciplina de Conteinerização e Orquestração com Kubernetes, e reúne 18 recomendações de boas práticas para Kubernetes gerenciado em nuvem pública. A proteção de dados em trânsito e em repouso, inclusive logs e backups, acompanha as três fases. Para ajudar na compreensão, exemplifico num sistema de processamento de petições jurídicas as decisões de rede, armazenamento, disponibilidade, permissões, implantação e manutenibilidade.
+**Como manter a consulta de um protocolo disponível se o serviço que extrai o texto da petição parar ou ficar sobrecarregado?** Essa pergunta orienta um estudo teórico sobre o uso de Kubernetes gerenciado em nuvem pública.
 
-Trabalho individual de **Christiano Henrique Carrilho Lopes da Silva**, do curso Engenharia de Inteligência Artificial e MLOP da PUC Minas, na disciplina Conteinerização e Orquestração com Kubernetes, ministrada pelo professor Fernando Augusto Medeiros Silva.
+O trabalho reúne 18 recomendações para o desenho, a instalação e a manutenção do ambiente. Em cada fase, examina rede, armazenamento, disponibilidade, gestão de permissões, facilidade de implantação e manutenibilidade. A triagem de petições é um exemplo hipotético inspirado na experiência profissional do autor. Os testes descritos são propostas de validação futura.
 
 ## Materiais
 
-- [Trabalho acadêmico em PDF](proposta.pdf) e [versão editável em Word](proposta.docx)
-- [Apresentação em PDF](apresentacao.pdf) e [PowerPoint com notas de fala](apresentacao.pptx)
-- [Roteiro de 15 minutos](roteiro.md)
-- **Vídeo** — gravação pendente.
+| Material | Leitura | Versão editável |
+| --- | --- | --- |
+| Trabalho acadêmico | [PDF](proposta.pdf) · [Markdown com figuras e quadros](proposta.md) | [Word](proposta.docx) |
+| Apresentação | [PDF dos 16 slides](apresentacao.pdf) | [PowerPoint com notas de fala](apresentacao.pptx) |
+
+[Roteiro de 15 minutos](roteiro.md) · Gravação do vídeo pendente.
 
 ## Guia de leitura
 
-As seções 1 e 2 explicam o escopo, a escolha da nuvem e os perfis de segurança. As seções 3 a 5 apresentam cada conceito, a boa prática com sua justificativa e um exemplo. A Figura 1 apresenta o fluxo de triagem na página 7 e a Figura 2 mostra a atualização gradual na página 15. O Quadro 2 reúne os seis assuntos nas três fases. A conclusão discute como verificar as escolhas e proteger os dados.
+As páginas abaixo seguem a numeração impressa no trabalho.
 
-[Versão em Markdown do trabalho acadêmico](proposta.md)
+- **Páginas 6 a 9** — objetivo, fluxo da petição, responsabilidades na nuvem e comparação dos perfis de segurança.
+- **Páginas 10 a 18** — decisões por fase, com justificativas e exemplos. A Figura 2, na página 15, mostra uma atualização gradual.
+- **Página 19** — o Quadro 2 permite acompanhar cada tema do desenho à manutenção.
+- **Páginas 20 a 25** — conclusão, limites do estudo, testes propostos e referências.
+
+## Identificação
+
+Trabalho individual de **Christiano Henrique Carrilho Lopes da Silva**, apresentado na Unidade II da disciplina de Conteinerização e Orquestração com Kubernetes, ministrada pelo professor Fernando Augusto Medeiros Silva, no curso de Engenharia de Inteligência Artificial e MLOP da PUC Minas.
