@@ -1,6 +1,6 @@
 # Boas práticas de Kubernetes • roteiro individual
 
-Use a fala como referência para explicar com suas palavras. As indicações em itálico e as fontes são para consulta. Os 15 minutos incluem as pausas e a leitura visual dos diagramas.
+Use a fala como referência para explicar com suas palavras. As indicações em itálico e as fontes são para consulta. A meta do vídeo é de 15 minutos. Os horários são provisórios. Grave o áudio 02 no seu ritmo e cronometre antes de ajustar os blocos seguintes.
 
 ### 00:00–00:25 • Slide 1 — Apresentação e objetivo
 
@@ -30,41 +30,71 @@ E quais boas práticas de desenho, instalação e manutenção do ambiente Kuber
 
 *Fontes para consulta (1, 2, 3)*
 
-### 01:30–02:25 • Slide 3 — Por que usar Kubernetes gerenciado?
+### 01:30–03:00 • Slide 3 — Por que usar Kubernetes gerenciado?
 
-*Aponte primeiro para o provedor e depois para a equipe.*
+*Compare as duas escolhas. Depois mostre quem cuida de cada parte e a condição para tratar dados jurídicos.*
 
-Pra começar a responder, precisei definir onde aplicar essas práticas. Escolhi um serviço gerenciado de Kubernetes em nuvem pública por dois motivos. Posso ajustar a capacidade conforme o volume de petições e reduzir o trabalho de operação da equipe.
+Bom, antes de apresentar essas boas práticas, é importante definir em que ambiente elas serão aplicadas.
 
-O Kubernetes é de código aberto. O que eu contrato é a operação do plano de controle, que coordena o cluster. Quem atualiza os nós depende do contrato.
+Para este trabalho, optei por um serviço gerenciado de Kubernetes em nuvem pública, principalmente por dois motivos.
 
-Já a equipe cuida das aplicações, dos acessos e da proteção dos dados. Aqui, eu pressuponho autorização pra processar esses dados na nuvem.
+A nuvem pública permite ajustar a capacidade computacional conforme a demanda das aplicações, reduzindo a ociosidade dos recursos e favorecendo uma melhor gestão dos custos.
 
-Mas o que o Kubernetes consegue fazer automaticamente por nós?
+Já o Kubernetes gerenciado reduz a complexidade operacional da infraestrutura, uma vez que o provedor assume a administração do plano de controle, responsável por coordenar o funcionamento do cluster.
+
+A equipe de tecnologia da organização contratante, por sua vez, continua responsável pelas aplicações, pelas permissões de acesso e pela proteção dos dados.
+
+E, considerando a natureza dos documentos jurídicos do nosso exemplo, a escolha do provedor e das regiões de armazenamento e processamento deve observar os requisitos de segurança, sigilo e conformidade com a LGPD.
+
+Algumas das boas práticas que veremos a seguir contribuem justamente para atender a esses requisitos.
+
+*Faça uma pausa e avance para o slide 4 depois da pergunta.*
+
+Agora, mesmo contando com uma infraestrutura gerenciada, será que o simples fato de utilizar o Kubernetes garante a disponibilidade da nossa aplicação?
 
 *[Trabalho escrito · Seção 2.1 · p. 8](proposta.pdf#page=9)*
 
 *Fontes para consulta (3, 9, 10, 11, 37)*
 
-### 02:25–03:30 • Slide 4 — Estado desejado e reconciliação
+### 03:00–05:35 • Slide 4 — Como verificar uma decisão de arquitetura?
 
-*Siga a linha das réplicas, pause na pergunta e percorra as três fases.*
+*Acompanhe o diagrama das réplicas.*
 
-Imagine que eu configure três réplicas da API de consulta. Esse é o estado desejado. Se uma desaparecer, o estado atual passa a ser de duas.
+Pra responder a essa pergunta, vamos resgatar um conceito que vimos em aula, que é o de estado desejado.
 
-O Kubernetes identifica essa diferença e tenta repor a réplica. Esse processo contínuo de comparar e corrigir é o que chamamos de reconciliação.
+Imagine que eu configure o Kubernetes pra manter três réplicas da API de consulta de protocolos. Esse é o meu estado desejado.
 
-Mas, com as três de volta, consigo consultar o protocolo? Se todas precisarem chamar o OCR e ele estiver fora do ar, a consulta ainda vai falhar.
+Se uma dessas réplicas deixar de existir, eu passo a ter apenas duas. Esse é o meu estado atual.
 
-Por isso, no desenho, defino que a consulta deve funcionar sem o OCR. Na instalação, testo essa decisão com o OCR parado. Na manutenção, repito o teste depois das mudanças.
+Ao identificar essa diferença, o Kubernetes vai tentar criar uma nova réplica pra restabelecer o estado desejado. Esse processo contínuo de comparação e correção das diferenças é o que chamamos de reconciliação.
 
-Como traduzir isso em escolhas de rede e armazenamento?
+*Faça uma breve pausa e destaque a pergunta central.*
 
-*[Trabalho escrito · Seção 2.2 · p. 8](proposta.pdf#page=9)*
+Mas, voltando à nossa pergunta inicial, será que ter três réplicas funcionando garante que eu consiga consultar o protocolo se o OCR estiver indisponível?
 
-*Fontes para consulta (2, 3, 4, 13, 14)*
+Não necessariamente. Porque, se as três réplicas da minha API dependerem do OCR pra responder a essa consulta, de nada adianta ter as três funcionando se o OCR estiver fora do ar.
 
-### 03:30–04:45 • Slide 5 — Rede e armazenamento
+É justamente aí que entram as nossas decisões de arquitetura e configuração do ambiente.
+
+*Acompanhe as três fases na parte inferior do slide.*
+
+No desenho, por exemplo, planejo a execução da API e do OCR em Deployments independentes, permitindo dimensionar os recursos de cada serviço separadamente.
+
+Na instalação, configuro os Deployments da API e do OCR, definindo as solicitações e os limites de CPU e memória de cada componente, e testo se a consulta permanece disponível mesmo com o OCR fora do ar.
+
+E, na manutenção, acompanho métricas como o tempo de resposta e a taxa de erros da API, pra identificar se alguma alteração no ambiente está comprometendo a disponibilidade da consulta.
+
+*Conclua a transição antes de encerrar o áudio 02.*
+
+Esse é um exemplo de como uma decisão tomada no desenho se reflete na instalação e na manutenção do ambiente.
+
+Vamos conhecer agora as boas práticas que selecionei para cada uma dessas fases, começando pelo desenho da rede e do armazenamento.
+
+*[Trabalho escrito · Seção 2.2 · p. 8](proposta.pdf#page=9) · [Seção 3.3 · p. 11](proposta.pdf#page=12) · [Seção 4.3 · p. 14](proposta.pdf#page=15) · [Seção 5.6 · p. 18](proposta.pdf#page=19)*
+
+*Fontes para consulta (1, 2, 3, 4, 13, 14, 29, 36, 40, 42)*
+
+### 05:35–06:30 • Slide 5 — Rede e armazenamento
 
 *Siga o fluxo do Gateway até os pods. Compare o original com os temporários.*
 
@@ -80,7 +110,7 @@ Agora, o TLS protege o transporte. E se o próprio PDF for malicioso?
 
 *Fontes para consulta (4, 5, 6, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 29)*
 
-### 04:45–05:55 • Slide 6 — Falha de zona e PDF malicioso
+### 06:30–07:31 • Slide 6 — Falha de zona e PDF malicioso
 
 *Comece pelos perfis, suba até as permissões e termine nas três zonas.*
 
@@ -94,7 +124,7 @@ Até aqui, tratei de segurança. E se a falha for na infraestrutura? Distribuo a
 
 *Fontes para consulta (3, 4, 6, 15, 16, 17, 28, 29, 30, 31, 32, 42)*
 
-### 05:55–07:00 • Slide 7 — Implantação e observabilidade
+### 07:31–08:22 • Slide 7 — Implantação e observabilidade
 
 *Mostre o chart e depois siga os sinais de diagnóstico.*
 
@@ -110,7 +140,7 @@ Se a fila crescer, posso cruzar as métricas com os eventos dos pods. Talvez o O
 
 *Fontes para consulta (1, 2, 4, 6, 7, 12, 22, 23, 33, 34, 35, 36, 37, 38, 39)*
 
-### 07:00–08:10 • Slide 8 — Rede e volumes na instalação
+### 08:22–09:19 • Slide 8 — Rede e volumes na instalação
 
 *Mostre as duas origens e diferencie os testes de emptyDir e PVC.*
 
@@ -126,7 +156,7 @@ Se houver disco persistente, valido o driver CSI e a StorageClass. Gravo um arqu
 
 *Fontes para consulta (5, 6, 10, 19, 20, 21, 23, 24, 25, 26, 27, 30)*
 
-### 08:10–09:20 • Slide 9 — Sondas e permissões
+### 09:19–10:13 • Slide 9 — Sondas e permissões
 
 *Leia a tabela por linha e destaque os dois testes de permissões.*
 
@@ -142,7 +172,7 @@ Nas permissões, ativo o perfil Restricted em modo de bloqueio e testo a rejeiç
 
 *Fontes para consulta (4, 5, 6, 15, 16, 17, 29, 30, 31, 32, 35, 40, 41)*
 
-### 09:20–10:30 • Slide 10 — Atualização gradual e alertas
+### 10:13–11:10 • Slide 10 — Atualização gradual e alertas
 
 *Mostre a quarta réplica e a primeira substituição. Termine no alerta.*
 
@@ -160,7 +190,7 @@ Com o ambiente validado, passo à manutenção.
 
 *Fontes para consulta (4, 6, 7, 21, 22, 23, 35, 36, 38, 40, 42)*
 
-### 10:30–11:36 • Slide 11 — Revisão da rede e recuperação dos volumes
+### 11:10–12:05 • Slide 11 — Revisão da rede e recuperação dos volumes
 
 *Mostre rede e volumes antes de percorrer os horários da restauração.*
 
@@ -176,7 +206,7 @@ Mas o serviço só voltou às onze e meia. Foram noventa minutos pra uma meta de
 
 *Fontes para consulta (5, 6, 18, 19, 20, 21, 22, 25, 26, 30, 31, 43)*
 
-### 11:36–12:37 • Slide 12 — Escalabilidade e revisão dos acessos
+### 12:05–13:00 • Slide 12 — Escalabilidade e revisão dos acessos
 
 *Compare oito réplicas desejadas com o teto de seis por CPU. Termine nas permissões.*
 
@@ -192,7 +222,7 @@ Assim como a demanda por recursos muda, as necessidades de acesso das equipes ta
 
 *Fontes para consulta (6, 8, 17, 22, 29, 30, 31, 44, 45, 46, 47)*
 
-### 12:37–13:30 • Slide 13 — Atualização dos nós e reversão
+### 13:00–13:45 • Slide 13 — Atualização dos nós e reversão
 
 *Siga os nós de A a C. Mostre a condição de pausa e a reversão no Git.*
 
@@ -206,7 +236,7 @@ Reavalio também as imagens e reconstruo as que precisam de correção. E se a v
 
 *Fontes para consulta (4, 6, 7, 21, 22, 23, 35, 42, 48, 49, 50, 51)*
 
-### 13:30–13:59 • Slide 14 — Síntese das três fases
+### 13:45–14:10 • Slide 14 — Síntese das três fases
 
 *Percorra a linha de armazenamento da esquerda para a direita.*
 
@@ -216,7 +246,7 @@ Essa matriz reúne os seis assuntos nas três fases. Veja a linha de armazenamen
 
 *Fontes para consulta (1, 2, 3, 4, 5, 6, 7, 8, 19, 23, 24, 25, 28, 29, 34, 38, 39, 40, 42, 44, 48, 49)*
 
-### 13:59–14:39 • Slide 15 — Resposta às duas perguntas
+### 14:10–14:43 • Slide 15 — Resposta às duas perguntas
 
 *Retome o protocolo, as decisões no cluster e o teste final.*
 
@@ -228,7 +258,7 @@ A API lê o registro sem chamar o OCR. No Kubernetes, separo os Deployments, dis
 
 *Fontes para consulta (4, 5, 28, 29, 40, 42)*
 
-### 14:39–15:00 • Slide 16 — Fontes e encerramento
+### 14:43–15:00 • Slide 16 — Fontes e encerramento
 
 *Mantenha as fontes visíveis até o fim da fala.*
 
