@@ -11,7 +11,9 @@ O trabalho reúne 18 recomendações para o desenho, a instalação e a manuten�
 | Trabalho acadêmico | [PDF](proposta.pdf) · [Markdown com figuras e quadros](proposta.md) | [Word](proposta.docx) |
 | Apresentação | [PDF dos 16 slides](apresentacao.pdf) | [PowerPoint com notas de fala](apresentacao.pptx) |
 
-[Roteiro de 15 minutos](roteiro.md) · Gravação do vídeo pendente.
+[**Abrir ou baixar o vídeo da apresentação**](https://raw.githubusercontent.com/christianocarrilho/atv-final-kubernetes/main/apresentacao.mp4) (MP4, 24 minutos, 71 MB)
+
+[Roteiro da apresentação com os tempos do vídeo (24 minutos)](roteiro.md)
 
 ## Guia de leitura
 

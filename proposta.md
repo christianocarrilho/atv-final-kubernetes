@@ -6,7 +6,7 @@ Autor: Christiano Henrique Carrilho Lopes da Silva
 
 Modalidade: Ensino on-line
 
-Vídeo: gravação pendente
+[Vídeo da apresentação no GitHub (MP4, 24 minutos)](https://raw.githubusercontent.com/christianocarrilho/atv-final-kubernetes/main/apresentacao.mp4)
 
 ## Resumo
 
