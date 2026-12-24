@@ -1,5 +1,11 @@
 # Materiais de referência e preparação
 /docs/
+/AGENTS.md
+/figuras/
+/proposta.docx
+/proposta.md
+/apresentacao.pptx
+/roteiro.md
 /guia-revisao.md
 /gerar.py
 
@@ -29,6 +35,7 @@ venv/
 
 # Gravações locais da apresentação
 *.mp4
+!/apresentacao.mp4
 *.mov
 *.mkv
 *.webm
